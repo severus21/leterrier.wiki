@@ -3,8 +3,8 @@ Description de l'architecture
 Notons *les fichiers temporaires en italiques* et **les dossiers en gras**   
 
 * **db/** : c'est le dossier contenant les fichiers \*.sql permettant de reconstruire les bases de données. Les fichiers \*.db sont les bases de données sql, notons que toutes les bases sont temporaires au sens où elles ne seront pas partager via git (cf. .gitignore). On remarquera que ```make dbreset``` supprime tous les \*.db et les réinitialise à l'aide des \*.sql. 
-    * core.sql : ce fichier décrit la base dite "principale" au sens où elle contiendra la substentique moelle de l'application (en gros le stock). On ajoutera si nécessaire d'autre base de données annexes si nécessaire. Décrire signifie, ici, contenir la définition des tables la formant.
-    * *core.db* : ce fichier correspondra à une instance temporaire de la base "core", ie c'est ici que seront stockées les différentes données lors de l'utilisation (notons que cette base est persistente jusqu'à suppression du fichier) de l'application. 
+    * stock.sql : ce fichier décrit la base dite "principale" au sens où elle contiendra la substentique moelle de l'application (en gros le stock). On ajoutera si nécessaire d'autre base de données annexes si nécessaire. Décrire signifie, ici, contenir la définition des tables la formant.
+    * *stock.db* : ce fichier correspondra à une instance temporaire de la base "core", ie c'est ici que seront stockées les différentes données lors de l'utilisation (notons que cette base est persistente jusqu'à suppression du fichier) de l'application. 
 * **.git** : c'est le dossier caché qui contient tout le matériel nécessaire au bon fonction du dépôt git.
 * .gitignore : c'est le fichier dans lequel on spécifie les fichiers (resp dossiers) qu'on ne va gérer avec git. Notamment, tout ce qui est fichiers temporaires ou alors des fichiers ne concernant que l'éditeur de text d'une personne par exemple (ex: .*.swp pour Vim). Pour la syntax exacte : https://git-scm.com/docs/gitignore
 * install-dependencies.sh : c'est un script concernant l'intégration continue. Il permet d'installer les programmes nécessaires à la compilation de l'application sur une VM vierge.
@@ -12,10 +12,10 @@ Notons *les fichiers temporaires en italiques* et **les dossiers en gras**
 * Makefile 
 * README.md
 * **src/** : ce dossier renferme le code source de l'application et uniquement son code source (pas de donnée, pas de code source externe, etc ...)
-    * **core/** : ce dossier contiendra le code source du coeur de l'application ie de la gestion du stock 
-    * core.mlpack : ce fichier permet de choisir les sous module logique (pouvant être des dossiers, fichiers) contenu dans **core/** qui doivent être exporter en tant que sous module OCaml du module "Core".
+    * **stock/** : ce dossier contiendra le code source du coeur de l'application ie de la gestion du stock 
+    * stock.mlpack : ce fichier permet de choisir les sous module logique (pouvant être des dossiers, fichiers) contenu dans **stock/** qui doivent être exporter en tant que sous module OCaml du module "Core".
     * **ihm/** : ce dossier contiendra le code source de l'"Interface Homme Machine", qui sera dans un premier temps une interface en ligne de commande avant de devenir une interface graphique.
-    * ihm.mlpack : même chose que core.mlpack pour le module Ihm.
+    * ihm.mlpack : même chose que stock.mlpack pour le module Ihm.
     * terrier.ml : c'est le launcher de l'application, c'est à dire le fichier contenant la fonction main (la permière fonction qui sera lancée et la dernière à "s'arréter")
 * \_tags : c'est un fichier de config d'ocamlbuild, je les utilise (tout comme les \*.mlpack) pour transformer la hiérarchie de fichiers/dossiers en hiérarchie de module OCaml. Ceci permet d'avoir des inclusions logiques.
 * terrier.odocl : c'est le fichier de config d'ocamldoc, on y indique les fichiers à indexer pour la construction de la documentation.
@@ -195,8 +195,8 @@ Ils devront avoir une structure logique (ie si on fait plein de modification qui
 
 Les branches 
 ------------
-1. core :
-    On developpera le coeur en isolation sur sa propre branche, ie tout ce qui touche à **src/core/**.
+1. stock :
+    On developpera le coeur en isolation sur sa propre branche, ie tout ce qui touche à **src/stock/**.
 2. ihm :
     On developpera l'IHM en isolation sur sa propre branche, ie tout ce qui touche à **src/ihm/**. 
 3. futur :
