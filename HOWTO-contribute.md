@@ -159,7 +159,7 @@ Architecture du code de tests
 -----------------------------
 1. Les tests unitaires :
     * ils permettent le test en isolation complète d'une fonction, méthode. Par exemple si on écrit une fonction de tri, on va la tester sur des cas moyens et sur les cas extreme puis vérifier que les résultats sont correctes. En gros, ça permet de vérifier qu'une spécification atomique est vérifiée.
-Du coup, chaque module/class exportera une fonction ``̀ val unittest : unit -> OUnit2.test ``` qui exportera les tests unitaires. En faisant ça les fonction de tests unitaires seront interne au module/classé du coup elle pourront notamment tester les fonction/méthode privée. 
+Du coup, chaque module/class exportera une fonction ``̀ val unittest : OUnit2.test ``` qui exportera les tests unitaires. En faisant ça les fonction de tests unitaires seront interne au module/classé du coup elle pourront notamment tester les fonction/méthode privée. 
 Par ailleurs on veillera à toujours propager les fonctions ```unittest``` des sous module/sous classe à travers la fonction ```unittest``` courante.
     * ils testes en isolation le comportement extérieur d'un module, d'une classe. 
 2. Les tests d'intégration :

@@ -33,6 +33,7 @@ Les commandes primaires
 
 2. *remove\_brand* :
     Input : ```remove_brand "name of the brand"``` 
+    Notons que pour la suppression il y a une option ```-f```(cf.db-model.md)
     Output :
     1. ```brand name as been removed!```
     2. ```display the internal error```
