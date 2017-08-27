@@ -217,6 +217,20 @@ Les branches
             * beta : toutes les fonctionnalités sont présentes pour la future release, on ne fait plus que des corrections mineures et des tests
             * prod : ça veut dire qu'on sort la release, et qu'on fait juste des corrections de bugs.
 
+La gestion des erreurs :
+========================
+Pour cela on utilisera les exceptions Ocaml (et on pensera à utiliser un constructeur avec arguments).
+
+On distingera deux classes d'exceptions :
+* Les exceptions bégnines(et donc locale) : 
+    Ces exceptions serviront à décrire les erreurs ne nécessitant pas de stoper le programme, ie pouvant être gérer directement par l'application. De fait, leur propagation doit être bornée une portion(ex : module) de l'application.
+* Les exceptions critiques(et donc globale)
+    En comparaison les exceptions critiques interrompre l'application.
+
+De fait si une exception atteint le top-level de l'application, on doit la rattraper, si possible fermer correctement ce qui peut l'être(en veillant de ne pas créer de recursion infinie d'exception) et stoper avec un message d'erreur critique.
+
+Il faudra bien veiller à la bonne définition des exceptions, leur usage et surtout leur containment area.    
+
 Les outils utiles :
 ===================
 * ocamldebug : debugger OCaml

@@ -1,8 +1,8 @@
 # Interface Homme Machine
 
-On se dotera de type d'interface une **cli** (command line interface) par requêtes :
+On se dotera de type d'interface une **cli** (*command line interface*) par requêtes :
 on tapera une commande et l'interface affichera la réponse puis finira.
-On définira de fait un système de commande à l'aide des arguments d'execution de l'ihm, ex :
+On définira de fait un système de commande à l'aide des arguments d'exécution de l'ihm, ex :
 ```
 ./ihm action --name_param1 param1 --name_param2 param2 etc...
 ```
