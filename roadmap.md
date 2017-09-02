@@ -10,7 +10,7 @@ L'objectif est de fournir les fonctionnalités minimales pour permettre l'utilis
 ## Les fonctionnalités attendues pour l'utilisateur
     Dans un premier temps il devrait pouvoir peupler (ajouter/supprimer/modifier) et afficher à son grés les listes que sont *places*, *brands*, *countries*, *shops*, *tags*, *stock_reference*. Par la suite, il faudra lui permettre de filtrer les listes et de faire des recherches.
 
-    Dans un deuxième temps on veut pouvoir construire la hiérarchie de tags, pour ce faire il faudra permettre un affichage pratique représentant les relations d'héritage et fournir les fonctionnalités précédantes. Par ailleurs, il faudra permettre la gestion de la relation tag/produit.
+    Dans un deuxième temps on veut pouvoir construire la hiérarchie de tags, pour ce faire il faudra permettre un affichage pratique représentant les relations d'héritage et fournir les fonctionnalités précédentes. Par ailleurs, il faudra permettre la gestion de la relation tag/produit.
 
     Dans un troisième temps, il faudra permettre l'ajout/suppression/modification/affichage d'exemplaires (*entries*) de façon transparente. C'est à dire que l'utilisateur n'aura pas besoin de connaitre l'architecture de la base de donnée. Par la suite, il faudra lui permettre de filtrer les listes et de faire des recherches.
 

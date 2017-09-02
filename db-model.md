@@ -20,10 +20,10 @@ Des méta données
 ================
 Reprenons l'exemple précédant, un saucisson sec possède typiquement une marque, un pays d'origine, un poids, probablement un prix, dans certain cas une date d'expiration. Ces données seront appelées par la suite **méta données**. Remarquons qu'elles sont liées à un **exemplaire** et non à un **produit**, ceci pour une raison très simple : les deux saucissons de notre garde-manger possèdent des masses différentes.
 
-Ces méta données seront stockée directement dans la table *stock_entry*, et voici leurs définitions :
+Ces méta données seront stockées directement dans la table *stock_entry*, et voici leurs définitions :
     1. la marque de l'exemplaire : 
         nous stockerons la liste des marques dans la table *brands* et nous associrons pour chaque exemplaire une marque de cette liste(à l'aide d'une clée étrangère). Ceci pour éviter d'avoir à dupliquer les données entre les différents exemplaires d'une même marque.
-        Remarquons que dans *stock.sql*, on utilise le concept de clé étrangère (foreign key). Celui ci permet d'assurer que toute marque liée à un examplaire existe dans la table *brands* ; ce qui permet d'assurer l'intégrité de la table.
+        Remarquons que dans *stock.sql*, on utilise le concept de clé étrangère (foreign key). Celui ci permet d'assurer que toute marque liée à un exemplaire existe dans la table *brands* ; ce qui permet d'assurer l'intégrité de la table.
         Une question se pose lors de la suppression d'une marqué liée à un produit, que faire : 
             * l'option standard sera de donner un message d'erreur(et donc de ne pas réaliser cette suppression) avec la liste des produit liés à la marque en question.
             * l'option dite de suppression forcée sera de supprimer tous ce qui est en relation avec la marque puis de supprimer la marque.
@@ -42,15 +42,19 @@ Ces méta données seront stockée directement dans la table *stock_entry*, et v
                 150ml
         * en nombre de pièces :
             [0-9]+( )?p
+	    
     3. le prix :
         En euros 
         ex:
             5
             5.45
+	    
     4. la date (absolue) de péremption :
         Qui sera stockée, du fait de la limitation d'SQlite3, sous forme de timestamp c'est à dire que la représentation de la date sera le nombre de second entre le 1er Janvier 1970 et la date concernée.
+	
     5. le délais d'expiration :
         Qui correspond à la durée de conservation de l'exemplaire une fois déconditionné, remarquons que son unité sera la seconde.
+	
     6. la date courante de péremption :     
         Par opposition à la date absolue de préremption qui dénote une propriété intrinsèque, la date courant fait partie du status de l'exemplaire. C'est à dire, si l'objet n'a pas été déconditionné, elle sera égale à la date de péremption sinon elle sera égale à la date de déconditionnement + le délais d'expiration.
 
